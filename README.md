@@ -32,7 +32,7 @@ Reproduce (Linux or WSL with Go, Node 22, git, curl): `bash local-auditor/run-li
 
 ## Check 2. Edges of the Enygma Public testnet
 
-[`edge_collect.py`](edge_collect.py) pulls token transfers and logs for the USDr, RLS and shared vaults and the registry from the Rayls testnet explorer API (chain 7295799), read-only. [`edge_summary.py`](edge_summary.py) prints the counts: [summary.txt](data/edges-2026-12-10T07-44Z/summary.txt), with [meta.json](data/edges-2026-12-10T07-44Z/meta.json) for the block and time. The raw pulls are not included because they list every registered username; rerun the collector to get them.
+[`edge_collect.py`](edge_collect.py) pulls token transfers and logs for the USDr, RLS and shared vaults and the registry from the Rayls testnet explorer API (chain 7295799), read-only. [`edge_summary.py`](edge_summary.py) prints the counts: [summary.txt](data/edges-2026-12-10T07-44Z/summary.txt), with [meta.json](data/edges-2026-12-10T07-44Z/meta.json) for the block and time. [`registrations_daily.py`](registrations_daily.py) prints daily and cumulative registrations and the size of each registration's `mlKemAuditCt` field, the data behind the article's registrations chart: [registrations_daily.txt](data/edges-2026-12-10T07-44Z/registrations_daily.txt). The raw pulls are not included because they list every registered username; rerun the collector to get them.
 
 Limits: one Rayls-run endpoint, no independent node; no linking of deposits to withdrawals was tested.
 
