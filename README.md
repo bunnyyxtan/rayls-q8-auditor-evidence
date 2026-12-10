@@ -2,7 +2,7 @@
 
 Scripts, logs and data behind the Rayls ambassador Deep Answer "How can a company let auditors see its on-chain payments but hide them from competitors?" (December 2026, week 2). All checks ran on 10 December 2026.
 
-**Read the article:** [How can a company let auditors see its on-chain payments but hide them from competitors?](https://medium.com/@bunnyyxtan/let-auditors-see-on-chain-payments-hide-them-from-competitors-dce1d6671031) (Medium, 10 December 2026)
+**Read the article:** [How can a company let auditors see its on-chain payments but hide them from competitors?](https://medium.com/@bunnyyxtan/let-auditors-see-on-chain-payments-hide-them-from-competitors-dce1d6671031) (Medium, 10 December 2026). Also on [Binance Square](https://www.binance.com/en/square/post/397384206635356).
 
 **Short answer.** A company paying suppliers in stablecoins on a public chain shows every amount, counterparty and payment date to competitors. As of December 2026 it has four ways to hide them while an auditor still reads them. It can run its own permissioned chain (Rayls Sovereign, ZKsync Prividium), join a network that shares each transaction only with its parties (Canton, a Rayls Private Network), encrypt amounts on a public chain (Solana confidential balances, Zama's ERC-7984 tokens), or pay through a shielded pool with an auditor built in (Rayls Enygma Public, a testnet pilot, and Starknet Privacy). The options differ in who picks the auditor and in what a competitor can still see.
 
