@@ -1,0 +1,52 @@
+=== RUN   TestCompetitorCannotReadPayment
+    zz_competitor_payment_test.go:83: Step 1 — generating auditor ML-KEM-768 keypair
+    zz_competitor_payment_test.go:89:   auditor encapsulation key: 1184 bytes
+    zz_competitor_payment_test.go:92: Step 2 — generating Alice and Bob's spend and view keypairs
+    zz_competitor_payment_test.go:110:   Alice pk_spend: 3713309512454041187494670504529183092600418880190635074340312024873271711061
+    zz_competitor_payment_test.go:111:   Bob   pk_spend: 16404049901239875806066734191721488740047129100210664745387451997236214054405
+    zz_competitor_payment_test.go:114: Step 3 — encrypting view secret keys for auditor (mlKemCt as AEAD AAD)
+    zz_competitor_payment_test.go:124:   Alice: mlKemCt=1088 bytes  aesCt=92 bytes
+    zz_competitor_payment_test.go:125:   Bob:   mlKemCt=1088 bytes  aesCt=92 bytes
+    zz_competitor_payment_test.go:128: Step 4 — registering Alice and Bob on-chain with audit ciphertexts
+    zz_competitor_payment_test.go:140:   Alice registered (0x0F1013e0e46B97144b25b3131668EF99858BD8D0)
+    zz_competitor_payment_test.go:153:   Bob registered (0xD2C3b34Abae5664986C8cf0F14d1D434Ac894768)
+    zz_competitor_payment_test.go:157: Step 5 — Alice deposits 40 tokens into the private vault
+    zz_competitor_payment_test.go:208:   depositV2 mined (block 30, gas 1150086, commitment 8812979522484851278220505283209105036057615746398815844960499827388066832643)
+    zz_competitor_payment_test.go:211: loadVaultMerkleTree: tree 0 of vault 0xDCDB2EA6361Bf78791ba202cAcf96B849aF73B3F holds 1 leaves
+    zz_competitor_payment_test.go:216:   Merkle root: 12718568949714059854421278230480799971858742350424511665088411498502943312211
+    zz_competitor_payment_test.go:219: Step 6 — requesting ZK proof: pay 30 to Bob, keep 10 change
+2026/12/10 08:33:35 Response from /proof/payment: {"proof":[20666214125099357529178012649151283384367248155993312078197561034069095868783,13800596702605796352043044851341939047679303118733395183539626155577464223163,13759587471976553037738754777284571566148631813949985605272197005661542024815,10056270294910617211825912197416768906795942624250909853205820709999891823388,5221857118739045185389619042859734683738571404046572916169560338803731432101,16514641386217418672102467013208248197594120706906814136119726986088393894738,4706869222001676622673950921562026249083057618073865169174632788838198056901,11493017995727539515462922094966885345429185500382268247163386136635815208697],"publicSignal":[0,0,12718568949714059854421278230480799971858742350424511665088411498502943312211,576981252504661027455947990331586044564462334698483991998833367157094521666,6606631386893465417483666454664727921813435548699322790155683578654591894357,12860009868531402174380140101819429769892755408979970382221614251045578557713,1260865896503672195930058932474275514842596457279,12908326814073750372654132821149399560245648194690538410110058167563381392452],"stats":{"circuit":"Payment","constraints":6455,"compileMs":37.571,"proveMs":38.894,"verifyMs":0.755}}
+    zz_competitor_payment_test.go:243:   proof generated
+    zz_competitor_payment_test.go:244:   Bob's output commitment:   6606631386893465417483666454664727921813435548699322790155683578654591894357
+    zz_competitor_payment_test.go:245:   Alice's change commitment: 12860009868531402174380140101819429769892755408979970382221614251045578557713
+    zz_competitor_payment_test.go:248: Step 7 — Alice sends unsigned proof to relayer (POST /relay/payment)
+    zz_competitor_payment_test.go:258:   relayer response: txHash=0xdea8efbefd0e36a2e1fe721b1767ce054e4a29b99f0afa73658d4c7ff8e98f89 block=31 gas=1196098
+    zz_competitor_payment_test.go:262: Step 8 — verifying on-chain Payment and Nullifier events
+    zz_competitor_payment_test.go:281:   Nullifier event: nullifier=576981252504661027455947990331586044564462334698483991998833367157094521666
+    zz_competitor_payment_test.go:278:   Payment event: commitment=6606631386893465417483666454664727921813435548699322790155683578654591894357
+    zz_competitor_payment_test.go:292: Step 9 — Bob scans his note directly with his own view key (baseline)
+    zz_competitor_payment_test.go:307:   Bob direct scan ✓ — amount=30 tokenId=0
+    zz_competitor_payment_test.go:310: Step 10 — auditor reads audit ciphertexts for all registered users
+    zz_competitor_payment_test.go:339:   Alice: mlKemCt=1088 bytes  aesCt=92 bytes
+    zz_competitor_payment_test.go:340:   Bob:   mlKemCt=1088 bytes  aesCt=92 bytes
+    zz_competitor_payment_test.go:351: Step 11 — auditor recovers view secret keys via AuditorDecryptViewKey
+    zz_competitor_payment_test.go:369:   Alice view key recovered ✓
+    zz_competitor_payment_test.go:370:   Bob   view key recovered ✓
+    zz_competitor_payment_test.go:375: Step 12 — auditor scans payment event with each user's recovered view key
+    zz_competitor_payment_test.go:391:   Alice's key → 0 notes (expected 0 — change has no on-chain ciphertext) ✓
+    zz_competitor_payment_test.go:402:   Bob's key   → 1 note(s) ✓
+    zz_competitor_payment_test.go:406: Step 12b - rebuild the payment note from the on-chain Payment event data
+    zz_competitor_payment_test.go:429:   on-chain event: cipherText 1088 bytes, encTxData 92 bytes, equal to what the test scanned
+    zz_competitor_payment_test.go:435:   auditor, from the on-chain event -> 1 note, amount=30
+    zz_competitor_payment_test.go:437: Step 12c - outsider: a fresh view key, plus Bob's public spend key, scans the on-chain event
+    zz_competitor_payment_test.go:449:   outsider key -> 0 notes
+    zz_competitor_payment_test.go:452: Step 13 — verifying auditor's note matches Bob's direct scan
+    zz_competitor_payment_test.go:470:   auditor note: amount=30 tokenId=0 commitment=6606631386893465417483666454664727921813435548699322790155683578654591894357
+    zz_competitor_payment_test.go:472:   matches Bob's direct scan ✓
+    zz_competitor_payment_test.go:474: === AUDITED PAYMENT VIA RELAYER COMPLETE ===
+    zz_competitor_payment_test.go:475:     Alice paid 30 tokens to Bob via relayer (Alice's address never exposed)
+    zz_competitor_payment_test.go:477:     Auditor recovered Bob's view key from on-chain ciphertexts
+    zz_competitor_payment_test.go:478:     Auditor scanned payment event and confirmed: amount=30 tokenId=0
+--- PASS: TestCompetitorCannotReadPayment (2.48s)
+PASS
+ok  	enygma_retail_payments/test	2.505s

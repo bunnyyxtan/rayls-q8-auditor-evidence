@@ -1,0 +1,25 @@
+chain 7295799, RPC block at start 27813564, pulled 2026-12-10T07:44:02Z to 2026-12-10T07:52:37Z
+registered accounts (distinct UserRegistered.user): 584
+
+usdr_vault
+  outbound transfers 252, of which in a PartialWithdrawal (unshield) tx: 252; PartialWithdrawal events 252
+  unshield recipients (distinct): 97
+  inbound transfers 1122: from the relayer 1111, from other addresses 11 (9 distinct)
+  relayer inbound amounts: {10.0: 584, 5.0: 526, 200.0: 1}
+  tokens seen: 1
+
+rls_vault
+  outbound transfers 56, of which in a PartialWithdrawal (unshield) tx: 56; PartialWithdrawal events 56
+  unshield recipients (distinct): 27
+  inbound transfers 2145: from the relayer 2144, from other addresses 1 (1 distinct)
+  relayer inbound amounts: {2500.0: 1230, 50.0: 528, 250.0: 385, 3000.0: 1}
+  tokens seen: 1
+
+shared_vault
+  outbound transfers 157, of which in a PartialWithdrawal (unshield) tx: 76; PartialWithdrawal events 76
+  unshield recipients (distinct): 54
+  inbound transfers 660: from the relayer 1, from other addresses 659 (498 distinct)
+  relayer inbound amounts: {50000.0: 1}
+  tokens seen: 23
+
+window of vault token transfers: 2026-10-28T19:29:27.000000Z to 2026-12-09T22:06:20.000000Z

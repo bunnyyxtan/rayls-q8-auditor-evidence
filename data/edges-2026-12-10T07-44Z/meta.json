@@ -1,0 +1,13 @@
+{
+ "chain_id": 7295799,
+ "rpc_block_at_start": 27813564,
+ "started_utc": "2026-12-10T07:44:02Z",
+ "usdr_vault_token_transfers": 1374,
+ "usdr_vault_logs": 4218,
+ "rls_vault_token_transfers": 2201,
+ "rls_vault_logs": 8326,
+ "shared_vault_token_transfers": 817,
+ "shared_vault_logs": 4479,
+ "registry_logs": 1188,
+ "finished_utc": "2026-12-10T07:52:37Z"
+}

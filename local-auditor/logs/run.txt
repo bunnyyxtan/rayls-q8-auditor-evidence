@@ -1,0 +1,15 @@
+2026-12-10T08:31:57Z start
+2026-12-10T08:31:57Z npm ci
+2026-12-10T08:32:06Z hardhat node
+2026-12-10T08:32:08Z chain id 0x539
+2026-12-10T08:32:08Z go version: go version go1.25.14 linux/amd64
+2026-12-10T08:32:08Z setup.sh
+2026-12-10T08:33:25Z receipts ok
+2026-12-10T08:33:29Z port 8082 up
+2026-12-10T08:33:31Z port 8090 up
+2026-12-10T08:33:31Z go version in test/: go version go1.26.11 linux/amd64
+generated zz_competitor_payment_test.go from 05_auditor_relayer_test.go
+2026-12-10T08:33:31Z go test TestCompetitorCannotReadPayment
+2026-12-10T08:33:36Z test exit 0
+2026-12-10T08:33:36Z TestCompetitorCannotReadPayment: PASS line present
+2026-12-10T08:33:36Z hardhat left running, pid 619

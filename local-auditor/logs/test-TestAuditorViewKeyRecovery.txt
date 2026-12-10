@@ -1,0 +1,25 @@
+=== RUN   TestAuditorViewKeyRecovery
+    04_auditor_test.go:50: Step 1 — generating auditor ML-KEM-768 keypair
+    04_auditor_test.go:56:   auditor encapsulation key: 1184 bytes
+    04_auditor_test.go:59: Step 2 — generating Alice and Bob's spend and view keypairs
+    04_auditor_test.go:77:   Alice pk_spend: 11421725120270118252170273060273439768396472846419072465331185692156279792261
+    04_auditor_test.go:78:   Bob   pk_spend: 17944192869299592125922176813421436851161926246734056347873113822275292999821
+    04_auditor_test.go:81: Step 3 — encrypting view secret keys for auditor (mlKemCt as AEAD AAD)
+    04_auditor_test.go:91:   Alice: mlKemCt=1088 bytes  aesCt=92 bytes
+    04_auditor_test.go:92:   Bob:   mlKemCt=1088 bytes  aesCt=92 bytes
+    04_auditor_test.go:95: Step 4 — registering Alice and Bob on-chain with audit ciphertexts
+    04_auditor_test.go:106:   Alice registered (0x0F1013e0e46B97144b25b3131668EF99858BD8D0)
+    04_auditor_test.go:117:   Bob registered (0xD2C3b34Abae5664986C8cf0F14d1D434Ac894768)
+    04_auditor_test.go:120: Step 5 — auditor reads audit ciphertexts from UserRegistry
+    04_auditor_test.go:133:   Alice: mlKemCt=1088 bytes  aesCt=92 bytes
+    04_auditor_test.go:134:   Bob:   mlKemCt=1088 bytes  aesCt=92 bytes
+    04_auditor_test.go:137: Step 6 — auditor decrypts view secret keys
+    04_auditor_test.go:149: Step 7 — verifying recovered DecapsKey produces the same EncapsKey
+    04_auditor_test.go:155:   Alice view key round-trip ✓ (1184 bytes)
+    04_auditor_test.go:161:   Bob view key round-trip ✓ (1184 bytes)
+    04_auditor_test.go:164: Step 8 — verifying AEAD binding rejects a tampered mlKemCt
+    04_auditor_test.go:174:   tampered mlKemCt correctly rejected ✓ (decrypt view key: cipher: message authentication failed)
+    04_auditor_test.go:177: === AUDITOR KEY RECOVERY COMPLETE ===
+--- PASS: TestAuditorViewKeyRecovery (0.11s)
+PASS
+ok  	enygma_retail_payments/test	0.134s
